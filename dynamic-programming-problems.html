@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Programming Problems Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-content {
+            padding: 20px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .problem-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .problem-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .problem-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .difficulty {
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .prerequisites {
+            background: #e7f3ff;
+            color: #0066cc;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+
+        .links {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .link-btn {
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .leetcode {
+            background: #ffa116;
+        }
+
+        .gfg {
+            background: #0f9d58;
+        }
+
+        .atcoder {
+            background: #3f51b5;
+        }
+
+        .codeforces {
+            background: #ff6b6b;
+        }
+
+        .link-btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .copyright {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #ecf0f1;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .subsection {
+            margin-bottom: 25px;
+        }
+
+        .subsection-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Dynamic Programming Problems Collection</h1>
+            <p>A comprehensive guide to mastering Dynamic Programming with 100+ curated problems</p>
+        </div>
+
+        <!-- 1D DP Section -->
+        <div class="section">
+            <div class="section-header">1. 1D DP — Sequence Based</div>
+            <div class="section-content">
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-title">Fibonacci Numbers</div>
+                        <div class="problem-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="prerequisites">Basic Recursion</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/fibonacci-number/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/program-for-nth-fibonacci-number/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Climbing Stairs</div>
+                        <div class="problem-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="prerequisites">Basic DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/climbing-stairs/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/count-ways-reach-nth-stair/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Min Cost Climbing Stairs</div>
+                        <div class="problem-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="prerequisites">Basic DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/min-cost-climbing-stairs/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/min-cost-climbing-stairs/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">House Robber I</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">1D DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/house-robber/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/find-maximum-sum-such-that-no-two-elements-are-adjacent/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">House Robber II (Circular)</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">House Robber I</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/house-robber-ii/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/maximum-sum-such-that-no-two-elements-are-adjacent-in-circular-array/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Jump Game I</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Greedy, DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/jump-game/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/minimum-number-of-jumps-to-reach-end-of-a-given-array/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Jump Game II</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Jump Game I</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/jump-game-ii/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/minimum-number-of-jumps-to-reach-end-of-a-given-array/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Decode Ways</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">String DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/decode-ways/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/count-possible-decodings-given-digit-sequence/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2D DP Section -->
+        <div class="section">
+            <div class="section-header">2. 2D DP — String Based</div>
+            <div class="section-content">
+                <div class="subsection">
+                    <div class="subsection-title">A. Subsequence-based</div>
+                    <div class="problem-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">Longest Common Subsequence (LCS)</div>
+                            <div class="problem-meta">
+                                <span class="difficulty medium">Medium</span>
+                                <span class="prerequisites">2D DP</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/longest-common-subsequence/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/longest-common-subsequence-dp-4/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Edit Distance</div>
+                            <div class="problem-meta">
+                                <span class="difficulty hard">Hard</span>
+                                <span class="prerequisites">LCS</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/edit-distance/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/edit-distance-dp-5/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Longest Palindromic Subsequence</div>
+                            <div class="problem-meta">
+                                <span class="difficulty medium">Medium</span>
+                                <span class="prerequisites">LCS</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/longest-palindromic-subsequence/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/longest-palindromic-subsequence-dp-12/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Distinct Subsequences</div>
+                            <div class="problem-meta">
+                                <span class="difficulty hard">Hard</span>
+                                <span class="prerequisites">String DP</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/distinct-subsequences/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/distinct-subsequences-dp-32/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Wildcard Matching</div>
+                            <div class="problem-meta">
+                                <span class="difficulty hard">Hard</span>
+                                <span class="prerequisites">Pattern Matching</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/wildcard-matching/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/wildcard-pattern-matching/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Regular Expression Matching</div>
+                            <div class="problem-meta">
+                                <span class="difficulty hard">Hard</span>
+                                <span class="prerequisites">Pattern Matching</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/regular-expression-matching/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/wildcard-pattern-matching/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">B. Substring-based</div>
+                    <div class="problem-grid">
+                        <div class="problem-card">
+                            <div class="problem-title">Longest Common Substring</div>
+                            <div class="problem-meta">
+                                <span class="difficulty medium">Medium</span>
+                                <span class="prerequisites">2D DP</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://www.geeksforgeeks.org/longest-common-substring-dp-29/" class="link-btn gfg">GFG</a>
+                                <a href="https://www.codingninjas.com/studio/problems/longest-common-substring_1235207" class="link-btn atcoder">Coding Ninjas</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Longest Palindromic Substring</div>
+                            <div class="problem-meta">
+                                <span class="difficulty medium">Medium</span>
+                                <span class="prerequisites">String DP</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/longest-palindromic-substring/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/longest-palindrome-substring-set-1/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Palindrome Partitioning II</div>
+                            <div class="problem-meta">
+                                <span class="difficulty hard">Hard</span>
+                                <span class="prerequisites">Palindrome DP</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/palindrome-partitioning-ii/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/palindrome-partitioning-dp-17/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Word Break</div>
+                            <div class="problem-meta">
+                                <span class="difficulty medium">Medium</span>
+                                <span class="prerequisites">String DP</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/word-break/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/word-break-problem-dp-32/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+
+                        <div class="problem-card">
+                            <div class="problem-title">Word Break II</div>
+                            <div class="problem-meta">
+                                <span class="difficulty hard">Hard</span>
+                                <span class="prerequisites">Word Break I</span>
+                            </div>
+                            <div class="links">
+                                <a href="https://leetcode.com/problems/word-break-ii/" class="link-btn leetcode">LeetCode</a>
+                                <a href="https://www.geeksforgeeks.org/word-break-problem-using-backtracking/" class="link-btn gfg">GFG</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Knapsack Section -->
+        <div class="section">
+            <div class="section-header">4. Knapsack Pattern</div>
+            <div class="section-content">
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-title">0/1 Knapsack</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Basic DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/0-1-knapsack-problem-dp-10/" class="link-btn gfg">GFG</a>
+                            <a href="https://www.interviewbit.com/problems/0-1-knapsack/" class="link-btn atcoder">InterviewBit</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Subset Sum</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">0/1 Knapsack</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/subset-sum-problem-dp-25/" class="link-btn gfg">GFG</a>
+                            <a href="https://leetcode.com/problems/partition-equal-subset-sum/" class="link-btn leetcode">LeetCode</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Partition Equal Subset Sum</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Subset Sum</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/partition-equal-subset-sum/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/partition-problem-dp-18/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Target Sum</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Subset Sum</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/target-sum/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/count-of-subsets-with-sum-equal-to-x/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Coin Change</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Unbounded Knapsack</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/coin-change/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/coin-change-dp-7/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Coin Change II</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Coin Change</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/coin-change-2/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/coin-change-dp-7/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Unbounded Knapsack</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">0/1 Knapsack</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/unbounded-knapsack-repetition-items-allowed/" class="link-btn gfg">GFG</a>
+                            <a href="https://www.interviewbit.com/problems/unbounded-knapsack/" class="link-btn atcoder">InterviewBit</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Rod Cutting</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Unbounded Knapsack</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/cutting-a-rod-dp-13/" class="link-btn gfg">GFG</a>
+                            <a href="https://leetcode.com/problems/integer-break/" class="link-btn leetcode">LeetCode</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid DP Section -->
+        <div class="section">
+            <div class="section-header">5. DP on Grids / Matrices</div>
+            <div class="section-content">
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-title">Unique Paths</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">2D DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/unique-paths/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/count-possible-paths-top-left-bottom-right-nxm-matrix/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Unique Paths II</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Unique Paths</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/unique-paths-ii/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/unique-paths-in-a-grid-with-obstacles/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Minimum Path Sum</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Grid DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/minimum-path-sum/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/min-cost-path-dp-6/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Cherry Pickup</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">3D DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/cherry-pickup/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/cherry-pickup-problem/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Cherry Pickup II</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Cherry Pickup I</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/cherry-pickup-ii/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/cherry-pickup-ii-problem/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Minimum Falling Path Sum</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Grid DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/minimum-falling-path-sum/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/minimum-sum-falling-path-in-a-nxn-grid/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interval DP Section -->
+        <div class="section">
+            <div class="section-header">6. DP on Intervals</div>
+            <div class="section-content">
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-title">Matrix Chain Multiplication</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Interval DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/" class="link-btn gfg">GFG</a>
+                            <a href="https://www.interviewbit.com/problems/matrix-chain-multiplication/" class="link-btn atcoder">InterviewBit</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Burst Balloons</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">MCM</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/burst-balloons/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/burst-balloon-to-maximize-coins/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Boolean Parenthesization</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">MCM</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/boolean-parenthesization-problem-dp-37/" class="link-btn gfg">GFG</a>
+                            <a href="https://www.interviewbit.com/problems/evaluate-expression-to-true/" class="link-btn atcoder">InterviewBit</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Optimal Binary Search Tree</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">MCM, BST</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/optimal-binary-search-tree-dp-24/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bitmask DP Section -->
+        <div class="section">
+            <div class="section-header">8. Bitmask DP</div>
+            <div class="section-content">
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-title">Traveling Salesman Problem</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Bitmask, Graph</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/travelling-salesman-problem-set-1/" class="link-btn gfg">GFG</a>
+                            <a href="https://atcoder.jp/contests/dp/tasks/dp_o" class="link-btn atcoder">AtCoder</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Partition to K Equal Sum Subsets</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Bitmask DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/partition-to-k-equal-sum-subsets/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/partition-set-k-subsets-equal-sum/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Assignment Problem</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Bitmask DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/assignment-problem-using-branch-and-bound/" class="link-btn gfg">GFG</a>
+                            <a href="https://atcoder.jp/contests/dp/tasks/dp_o" class="link-btn atcoder">AtCoder</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Maximum Score Words</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Bitmask DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/maximum-score-words-formed-by-letters/" class="link-btn leetcode">LeetCode</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tree DP Section -->
+        <div class="section">
+            <div class="section-header">9. DP on Trees</div>
+            <div class="section-content">
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-title">Diameter of Binary Tree</div>
+                        <div class="problem-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="prerequisites">Tree Traversal</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/diameter-of-binary-tree/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/diameter-of-a-binary-tree/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Maximum Independent Set in Tree</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Tree DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/largest-independent-set-problem-dp-26/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Binary Tree Maximum Path Sum</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Tree DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/find-maximum-path-sum-in-a-binary-tree/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Tree Coloring</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Tree DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://www.geeksforgeeks.org/vertex-coloring-of-tree/" class="link-btn gfg">GFG</a>
+                            <a href="https://codeforces.com/problemset/problem/1187/E" class="link-btn codeforces">Codeforces</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Theory DP Section -->
+        <div class="section">
+            <div class="section-header">10. Game Theory DP</div>
+            <div class="section-content">
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-title">Stone Game</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Game Theory</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/stone-game/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/optimal-strategy-for-a-game-dp-31/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Stone Game II</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Stone Game I</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/stone-game-ii/" class="link-btn leetcode">LeetCode</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Predict the Winner</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Game Theory DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/predict-the-winner/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/optimal-strategy-for-a-game-dp-31/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Nim Game</div>
+                        <div class="problem-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="prerequisites">Game Theory</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/nim-game/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/combinatorial-game-theory-set-2-game-nim/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Patterns Section -->
+        <div class="section">
+            <div class="section-header">12. Advanced Patterns</div>
+            <div class="section-content">
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <div class="problem-title">Longest Increasing Subsequence (O(n log n))</div>
+                        <div class="problem-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="prerequisites">Binary Search, DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://leetcode.com/problems/longest-increasing-subsequence/" class="link-btn leetcode">LeetCode</a>
+                            <a href="https://www.geeksforgeeks.org/longest-increasing-subsequence-dp-3/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">SOS DP (Sum over Subsets)</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Bitmask DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://codeforces.com/blog/entry/45223" class="link-btn codeforces">Tutorial</a>
+                            <a href="https://www.geeksforgeeks.org/sum-over-subsets-dynamic-programming/" class="link-btn gfg">GFG</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Convex Hull Trick</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Advanced DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://codeforces.com/blog/entry/63823" class="link-btn codeforces">Tutorial</a>
+                            <a href="https://cp-algorithms.com/geometry/convex_hull_trick.html" class="link-btn atcoder">CP-Algorithms</a>
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-title">Divide and Conquer DP</div>
+                        <div class="problem-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="prerequisites">Advanced DP</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://cp-algorithms.com/dynamic_programming/divide-and-conquer-dp.html" class="link-btn atcoder">CP-Algorithms</a>
+                            <a href="https://codeforces.com/blog/entry/8219" class="link-btn codeforces">Tutorial</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 <strong>Pro Tip:</strong> Start with easier problems and gradually progress to harder ones. Practice regularly and understand the patterns!</p>
+            <div class="copyright">
+                <p>© 2025 Created with ❤️ by <strong>Swasthik</strong></p>
+                <p>All rights reserved. This collection is for educational purposes.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
